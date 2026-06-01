@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmDirect - Buy Fresh From Farmers</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --green: #2d6a4f;
+            --light-green: #52b788;
+            --yellow: #f4a261;
+        }
+        body { font-family: 'Segoe UI', sans-serif; }
+        .hero {
+            background: linear-gradient(135deg, #2d6a4f 0%, #52b788 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; }
+        .hero p { font-size: 1.3rem; opacity: 0.9; }
+        .feature-card {
+            border: none;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-5px); }
+        .feature-icon {
+            width: 70px; height: 70px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+        }
+        .navbar-brand { font-weight: 800; font-size: 1.5rem; color: var(--green) !important; }
+        .btn-green { background: var(--green); color: white; border: none; padding: 12px 30px; border-radius: 8px; }
+        .btn-green:hover { background: #1b4332; color: white; }
+        .stats-section { background: #f8f9fa; padding: 60px 0; }
+        .stat-number { font-size: 3rem; font-weight: 800; color: var(--green); }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="/home">
+            <i class="fas fa-seedling me-2" style="color: #52b788;"></i>FarmDirect
+        </a>
+        <div class="ms-auto d-flex gap-2">
+            <sec:authorize access="isAuthenticated()">
+                <a th:href="@{/buyer/dashboard}" sec:authorize="hasRole('BUYER')" class="btn btn-outline-success">My Dashboard</a>
+                <a th:href="@{/farmer/dashboard}" sec:authorize="hasRole('FARMER')" class="btn btn-outline-success">My Dashboard</a>
+                <a th:href="@{/admin/dashboard}" sec:authorize="hasRole('ADMIN')" class="btn btn-outline-success">Admin Panel</a>
+                <a href="/logout" class="btn btn-outline-danger">Logout</a>
+            </sec:authorize>
+            <sec:authorize access="!isAuthenticated()">
+                <a href="/login" class="btn btn-outline-success">Login</a>
+                <a href="/register" class="btn btn-green">Register</a>
+            </sec:authorize>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero text-center">
+    <div class="container">
+        <h1>🌾 Fresh From Farm to Your Door</h1>
+        <p class="mt-3 mb-4">Buy directly from local farmers. No middlemen. Fair prices.<br>Farmers earn more. You save more.</p>
+        <a href="/register" class="btn btn-warning btn-lg px-5 py-3 rounded-pill fw-bold me-3">
+            <i class="fas fa-user-plus me-2"></i>Join as Buyer
+        </a>
+        <a href="/register" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill fw-bold">
+            <i class="fas fa-tractor me-2"></i>Register as Farmer
+        </a>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section">
+    <div class="container text-center">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="stat-number">500+</div>
+                <div class="text-muted">Farmers Registered</div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-number">2000+</div>
+                <div class="text-muted">Happy Buyers</div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-number">10,000+</div>
+                <div class="text-muted">Orders Delivered</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5">Why FarmDirect?</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-success bg-opacity-10">🌱</div>
+                    <h5 class="fw-bold">Fresh & Organic</h5>
+                    <p class="text-muted">Directly from farm. No cold storage delays. Harvested fresh for you.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-warning bg-opacity-10">💰</div>
+                    <h5 class="fw-bold">Farmer-Set Prices</h5>
+                    <p class="text-muted">Farmers decide their own fair price. No exploitation. Transparent pricing.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-info bg-opacity-10">🤝</div>
+                    <h5 class="fw-bold">No Middlemen</h5>
+                    <p class="text-muted">Buyers connect directly with farmers. More profit for farmers, savings for buyers.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5">How It Works</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="p-3">
+                    <div class="fs-1">👨‍🌾</div>
+                    <h6 class="fw-bold mt-2">Farmer Registers</h6>
+                    <p class="text-muted small">Farmer signs up and gets verified by admin</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3">
+                    <div class="fs-1">📦</div>
+                    <h6 class="fw-bold mt-2">Lists Products</h6>
+                    <p class="text-muted small">Farmer lists products with their own price</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3">
+                    <div class="fs-1">🛒</div>
+                    <h6 class="fw-bold mt-2">Buyer Shops</h6>
+                    <p class="text-muted small">Buyer browses, adds to cart, and orders</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3">
+                    <div class="fs-1">🚚</div>
+                    <h6 class="fw-bold mt-2">Delivered Fresh</h6>
+                    <p class="text-muted small">Order delivered directly from farmer</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white py-4 text-center">
+    <p class="mb-0">© 2024 FarmDirect — Empowering Farmers, Feeding Communities 🌾</p>
+</footer>
+
+</body>
+</html>

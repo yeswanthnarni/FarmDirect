@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Product - FarmDirect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: #f4f6f9; }
+        .form-control, .form-select { border-radius: 10px; padding: 11px 15px; border: 2px solid #e0e0e0; }
+        .form-control:focus, .form-select:focus { border-color: #52b788; box-shadow: 0 0 0 3px rgba(82,183,136,0.2); }
+        .upload-area { border: 2px dashed #52b788; border-radius: 12px; padding: 30px; text-align: center; cursor: pointer; background: #f8fff9; }
+    </style>
+</head>
+<body>
+<div class="container py-5" style="max-width: 700px;">
+    <div class="d-flex align-items-center mb-4">
+        <a href="/farmer/dashboard" class="btn btn-outline-secondary me-3 rounded-pill">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <div>
+            <h4 class="fw-bold mb-0">Add New Product</h4>
+            <p class="text-muted mb-0">List your farm product for sale</p>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+        <form th:action="@{/farmer/products/add}" method="post" enctype="multipart/form-data">
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label class="form-label fw-semibold">Product Name *</label>
+                    <input type="text" name="name" class="form-control" placeholder="e.g. Fresh Tomatoes" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Category *</label>
+                    <select name="category" class="form-select" required>
+                        <option value="">Select...</option>
+                        <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"></option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Description *</label>
+                    <textarea name="description" class="form-control" rows="3"
+                              placeholder="Describe your product: quality, origin, freshness..." required></textarea>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Your Price (₹) *</label>
+                    <div class="input-group">
+                        <span class="input-group-text">₹</span>
+                        <input type="number" name="price" class="form-control" step="0.01" min="0.1"
+                               placeholder="0.00" required>
+                    </div>
+                    <div class="form-text text-success"><i class="fas fa-info-circle me-1"></i>You set your own price!</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Unit *</label>
+                    <select name="unit" class="form-select" required>
+                        <option value="">Select...</option>
+                        <option th:each="u : ${units}" th:value="${u}" th:text="${u}"></option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Available Quantity *</label>
+                    <input type="number" name="quantity" class="form-control" min="1"
+                           placeholder="e.g. 50" required>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Product Image</label>
+                    <div class="upload-area" onclick="document.getElementById('imageInput').click()">
+                        <i class="fas fa-cloud-upload-alt fa-2x text-success mb-2"></i>
+                        <p class="mb-0 text-muted">Click to upload product photo</p>
+                        <small class="text-muted">JPG, PNG up to 5MB</small>
+                    </div>
+                    <input type="file" id="imageInput" name="imageFile" accept="image/*" class="d-none"
+                           onchange="showFileName(this)">
+                    <div id="fileName" class="mt-2 text-success small"></div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-3 mt-4">
+                <button type="submit" class="btn btn-success px-5 rounded-pill fw-bold">
+                    <i class="fas fa-plus me-2"></i>Add Product
+                </button>
+                <a href="/farmer/dashboard" class="btn btn-outline-secondary rounded-pill px-4">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function showFileName(input) {
+    if (input.files[0]) {
+        document.getElementById('fileName').textContent = '✅ ' + input.files[0].name;
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pending Approval - FarmDirect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { background: linear-gradient(135deg, #2d6a4f, #52b788); min-height: 100vh; display: flex; align-items: center; }
+    </style>
+</head>
+<body>
+<div class="container text-center">
+    <div class="card mx-auto p-5 border-0 rounded-4 shadow" style="max-width: 500px;">
+        <div class="fs-1 mb-3">⏳</div>
+        <h3 class="fw-bold">Approval Pending</h3>
+        <p class="text-muted">Your farmer account is under review. Our admin team will approve your account shortly. You will be able to list your products once approved.</p>
+        <div class="alert alert-warning mt-3">
+            <i class="fas fa-info-circle me-2"></i>Approval usually takes 24-48 hours.
+        </div>
+        <a href="/logout" class="btn btn-outline-danger mt-2">Logout</a>
+    </div>
+</div>
+</body>
+</html>

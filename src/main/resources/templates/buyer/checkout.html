@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - FarmDirect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: #f4f6f9; }
+        .form-control, .form-select { border-radius: 10px; padding: 11px 15px; border: 2px solid #e0e0e0; }
+        .form-control:focus { border-color: #52b788; box-shadow: 0 0 0 3px rgba(82,183,136,0.2); }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="d-flex align-items-center mb-4">
+        <a href="/buyer/cart" class="btn btn-outline-secondary me-3 rounded-pill"><i class="fas fa-arrow-left"></i></a>
+        <h4 class="fw-bold mb-0">Checkout</h4>
+    </div>
+
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div class="row g-4">
+        <!-- Delivery Details -->
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h5 class="fw-bold mb-3">Delivery Address</h5>
+                <form th:action="@{/buyer/checkout/place}" method="post" id="checkoutForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Full Name</label>
+                        <input type="text" class="form-control" th:value="${buyer.fullName}" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Phone</label>
+                        <input type="text" class="form-control" th:value="${buyer.phone}" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Delivery Address *</label>
+                        <textarea name="deliveryAddress" class="form-control" rows="3"
+                                  th:text="${buyer.address}"
+                                  placeholder="Enter complete delivery address" required></textarea>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>Payment: <strong>Cash on Delivery</strong>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h5 class="fw-bold mb-3">Order Summary</h5>
+                <div th:each="item : ${cart.cartItems}" class="d-flex justify-content-between mb-2">
+                    <div>
+                        <span th:text="${item.product.name}"></span>
+                        <small class="text-muted ms-1">x<span th:text="${item.quantity}"></span></small>
+                    </div>
+                    <span class="fw-bold">₹<span th:text="${item.subtotal}"></span></span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Subtotal</span>
+                    <span>₹<span th:text="${cart.totalAmount}"></span></span>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="text-muted">Delivery</span>
+                    <span class="text-success">FREE</span>
+                </div>
+                <div class="d-flex justify-content-between mb-4">
+                    <strong class="fs-5">Total</strong>
+                    <strong class="fs-4 text-success">₹<span th:text="${cart.totalAmount}"></span></strong>
+                </div>
+                <button type="submit" form="checkoutForm" class="btn btn-success w-100 rounded-pill fw-bold py-3">
+                    <i class="fas fa-check-circle me-2"></i>Place Order
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
